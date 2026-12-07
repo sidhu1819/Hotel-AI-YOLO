@@ -11,6 +11,13 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
+Lint (same command CI runs):
+
+```bash
+pip install -r requirements-dev.txt
+ruff check app
+```
+
 On startup the app creates all tables and seeds:
 
 - users `admin@hotel.ai / admin123` and `staff@hotel.ai / staff123`

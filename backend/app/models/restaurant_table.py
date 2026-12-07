@@ -44,7 +44,9 @@ class RestaurantTable(Base):
         DateTime(timezone=True), nullable=True
     )
     last_status_change: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), server_default=func.now()
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        server_default=func.now(),
     )
 
     camera: Mapped["Camera | None"] = relationship(back_populates="tables")
