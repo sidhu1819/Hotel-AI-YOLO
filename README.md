@@ -86,6 +86,19 @@ python -m detector.main              # real cameras from config/cameras.yaml
 developed and demoed without hardware. Real mode needs `weights/best.pt` for accurate
 plate/food detection — see the note in [detector/README.md](detector/README.md).
 
+## Deployment
+
+- **Frontend** → Vercel (static SPA; `frontend/vercel.json` already configures the build)
+- **Backend** → Render web service (FastAPI + WebSockets)
+- **Database** → Neon PostgreSQL (Render's free database expires after 30 days)
+- **Detector** stays on-premise beside the cameras and posts to the public backend
+
+Step-by-step instructions, environment variables and a verification checklist are in
+**[docs/deployment.md](docs/deployment.md)**.
+
+> Vercel cannot run the FastAPI backend or the YOLO detector: serverless functions
+> don't support long-lived WebSockets or access to your CCTV network.
+
 ## Repository layout
 
 ```
