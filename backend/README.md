@@ -11,11 +11,18 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-Lint (same command CI runs):
+Lint and test (same commands CI runs):
 
 ```bash
 pip install -r requirements-dev.txt
-ruff check app
+ruff check app tests
+pytest
+```
+
+Tests use a throwaway SQLite database by default. To run them against PostgreSQL:
+
+```bash
+TEST_DATABASE_URL=postgresql+psycopg://hotel:hotel@localhost:5432/hotel_ai_test pytest
 ```
 
 On startup the app creates all tables and seeds:
