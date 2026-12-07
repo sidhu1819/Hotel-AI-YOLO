@@ -1,0 +1,7 @@
+# Ultralytics pulls in torch/torchvision. For CUDA wheels install torch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+ultralytics==8.3.49
+opencv-python==4.10.0.84
+requests==2.32.3
+python-dotenv==1.0.1
+PyYAML==6.0.2
