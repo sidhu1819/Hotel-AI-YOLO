@@ -210,6 +210,11 @@ fix: close cleaning tasks when a guest is seated at a dirty table
 Otherwise tasks stayed open forever when staff skipped the dashboard.
 ```
 
+**No AI attribution.** Do not add `Co-Authored-By:` lines naming an AI, "Generated
+with ..." footers, or any assistant/tool name to commits or PR descriptions. Some AI
+agents add these by default — remove them. This rule is also recorded in `AGENTS.md`
+so agents follow it automatically.
+
 ### Never commit
 
 - `.env` files or any credential/API key (only `.env.example` templates are tracked).
