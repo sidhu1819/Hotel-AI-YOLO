@@ -111,6 +111,15 @@ frontend/src/
   pages/          login, admin dashboard, staff board, camera management
 ```
 
+## Contributing
+
+New to the project? Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for first-time setup,
+the day-to-day dev loop, coding conventions, branch/PR rules and common recipes
+(adding endpoints, tables, cameras and status rules).
+
+CI runs on every push and PR: backend lint (Ruff), backend tests on SQLite and
+PostgreSQL, and the frontend build.
+
 ## Roadmap
 
 - [ ] Custom YOLO dataset for `plate` / `leftover_food` classes
