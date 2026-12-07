@@ -18,6 +18,16 @@ python -m detector.main            # real cameras from config/cameras.yaml
 
 The backend must be running and its `DETECTOR_API_KEY` must match `.env`.
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Covers camera config parsing, polygon ROI assignment and per-table aggregation.
+No PyTorch or model weights are needed; live inference is not covered.
+
 ## Camera config
 
 `config/cameras.yaml` — one block per camera:

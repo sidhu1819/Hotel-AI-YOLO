@@ -130,6 +130,7 @@ If all five work, your environment is correct.
 | Type-check + build frontend | `npm run build` |
 | Lint backend | `ruff check app tests` |
 | Run backend tests | `pytest` |
+| Run detector tests | `cd detector && pytest` |
 | Lint + test before pushing | `ruff check app tests && pytest` |
 | Reset the database | `docker compose down -v && docker compose up -d db` |
 | Mock detections | `python -m detector.main --mock` |
@@ -341,9 +342,12 @@ table by hand.
   TEST_DATABASE_URL=postgresql+psycopg://hotel:hotel@localhost:5432/hotel_ai_test pytest
   ```
 
-- Detector and UI have no automated tests yet. For detector changes, run
-  `python -m detector.main --mock` and confirm the dashboard reacts. For UI changes,
-  click through the flow in a browser — compiling is not proof it works.
+- Detector unit tests cover config parsing, ROI assignment and per-table aggregation:
+  `cd detector && pytest` (install `detector/requirements-dev.txt`; no PyTorch needed).
+  They do **not** cover live inference — for that, run `python -m detector.main --mock`
+  and confirm the dashboard reacts.
+- The UI still has no automated tests. Click through the flow in a browser — compiling
+  is not proof it works.
 
 ---
 

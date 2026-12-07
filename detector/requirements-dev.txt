@@ -1,0 +1,5 @@
+# Test/lint tooling only. The detector tests exercise config parsing, ROI
+# assignment and aggregation, which do not need PyTorch or Ultralytics.
+pytest==8.3.4
+PyYAML==6.0.2
+python-dotenv==1.0.1
