@@ -86,6 +86,12 @@ python -m detector.main              # real cameras from config/cameras.yaml
 developed and demoed without hardware. Real mode needs `weights/best.pt` for accurate
 plate/food detection — see the note in [detector/README.md](detector/README.md).
 
+## Training the model
+
+The stock COCO weights cannot see plates or leftover food. `docs/training.md` is a
+nine-step plan: scope, frame collection, labeling rules, dataset split, training,
+evaluation gates, integration, and field tuning.
+
 ## Deployment
 
 - **Frontend** → Vercel (static SPA; `frontend/vercel.json` already configures the build)
@@ -122,6 +128,12 @@ frontend/src/
   api/            REST client + WebSocket hook
   components/     layout, table card, status badge, stats
   pages/          login, admin dashboard, staff board, camera management
+
+docs/
+  architecture.md data flow, state machine, WebSocket protocol
+  api.md          endpoint reference
+  training.md     dataset + YOLO fine-tuning plan
+  deployment.md   Vercel + Render + Neon setup
 ```
 
 ## Contributing
@@ -131,7 +143,7 @@ the day-to-day dev loop, coding conventions, branch/PR rules and common recipes
 (adding endpoints, tables, cameras and status rules).
 
 CI runs on every push and PR: backend lint (Ruff), backend tests on SQLite and
-PostgreSQL, and the frontend build.
+PostgreSQL, detector tests, and the frontend build.
 
 ## Roadmap
 

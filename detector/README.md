@@ -65,10 +65,12 @@ CPU-only machines; YOLO inference is the bottleneck, not the network.
 | `food`   | *none* |
 
 **The stock model cannot see plates or leftover food.** For the real feature set you
-need fine-tuned weights with `plate` and `leftover_food` (or `food`) classes:
+need fine-tuned weights with `plate` and `leftover_food` classes.
 
-1. Label ~500–1500 frames from your own CCTV: `person`, `table`, `plate`,
-   `leftover_food`.
+Full procedure: **[../docs/training.md](../docs/training.md)**. Short version:
+
+1. Label frames from your own CCTV: `person`, `plate`, `leftover_food`.
+   (No `table` class — tables are ROI polygons in `cameras.yaml`.)
 2. Train: `yolo detect train data=hotel.yaml model=yolov8s.pt epochs=100 imgsz=640`.
 3. Save as `detector/weights/best.pt` and set `YOLO_WEIGHTS=weights/best.pt`.
 4. If your class names differ, extend `DEFAULT_CLASS_MAP` in `inference.py`.
